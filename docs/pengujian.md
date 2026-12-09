@@ -1,0 +1,9 @@
+# Pengujian
+|No.|Skenario/Input|Hasil diharapkan|Hasil Aktual|Status|Catatan|
+|--|--|--|--|--|--|
+|1.|Menginput data latihan dengan tanggal, materi, jumlah soal benar, dan total soal sesuai ketentuan.|Data tersimpan, skor dan rentang nilai dihitung dengan benar, dan evaluasi ditampilkan sesuai rentang.|Data berhasil disimpan, hasil latihan beserta skor ditampilkan, serta evaluasi ditampilkan sesuai rentang nilai.|Berhasil|Alur normal dengan masukan valid|
+|2.|Memilih menu 2/3/4/5 ketika tidak ada data|Menampilkan pesan data tidak tersedia dan kembali ke menu utama|Menampilkan pesan "Latihan kosong. Segera input data latihan!" dan kembali ke menu utama.|Berhasil|Ketika belum ada data|
+|3.|Memilih menu 5 dan memilih rentang nilai A|Mencari dan menampilkan data latihan dengan rentang nilai A dan saran belajarnya|Menampilkan riwayat latihan dengan nilai rentang yang dipilih dan saran belajarnya|Berhasil|Pencarian dengan data ditemukan|
+|4.|Memilih menu 3 dan mencari nama materi yang tidak tersedia dalam data latihan (misalnya materi yang tidak dimasukkan oleh user adalah Akuntansi Dasar)|Memunculkan pesan data tidak ada|Menampilkan pesan "ERROR: "Tidak ada materi Akuntansi Dasar pada data"|Berhasil|Pencarian dengan data tidak ditemukan|
+|5.|Memilih menu 4 dengan data yang tidak terurut (Misalnya skor tidak terurut 98, 33, 86, 70, 66)|Menampilkan data yang sudah diurutkan sesuai dengan skor (33, 66, 70, 86, 98|Data ditampilkan terurut dari skor terkecil hingga terbesar|Berhasil|Pengurutan dari urutan awal yang belum teratur.|
+|6.|Memasukkan tanggal tidak valid (misalnya 31-02-2020|Menampilkan pesan error dan meminta untuk menginput ulang|Menampilkan pesan "ERROR: Tanggal tidak valid" dan meminta untuk menginput ulang.|Berhasil|Uji validasi tanggal|
