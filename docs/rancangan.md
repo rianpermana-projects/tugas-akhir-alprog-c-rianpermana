@@ -1,7 +1,7 @@
 # Rancangan Program
 ---
 ## FLowchart
-(Gambar flowchart)
+![gambar flowchart](../data/flowchart.png)
 
 ## Rancangan Struct
 ```c
