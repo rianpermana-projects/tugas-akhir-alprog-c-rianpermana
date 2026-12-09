@@ -16,7 +16,7 @@
 ## 3 Desember 2026-7 Desember 2026 / Pembuatan Program
 ### Pekerjaan yang Dilakukan
 - Membuat menu pada `main()`.
-- Membuat fungsi `inputLatihan()` untuk meminta data dari user dan disimpan ke `dataLatihan[100]`, menghitung skor, dan mengelompokannya berdasarkan rentang.
+- Membuat fungsi `inputLatihan()` untuk meminta data dari user dan disimpan ke `dataLatihan[50]`, menghitung skor, dan mengelompokannya berdasarkan rentang.
 - Membuat fungsi-fungsi lain yang sesuai dengan rencana fitur.
 - Merancang dan menerapkan algoritma Linear Search untuk pencarian berdasarkan nama materi dan rentang nilai, serta Bubble Sort untuk mengurutkan data latihan dari skor terendah ke tertinggi.
 ### Kendala atau Keputusan
