@@ -106,12 +106,12 @@ Contoh data latihan yang dapat dicoba:
 |5.|02-12-2026|Integral|10|10|
 
 ## Link File Repository
-1. [Usulan Masalah](url)
-2. [Rancangan](url)
-3. [Laporan](url)
-4. [Pengujian](url)
-5. [Catatan Proses](url)
-6. [Penggunaan AI](url)
+1. [Usulan Masalah](https://github.com/rianpermana-projects/tugas-akhir-alprog-c-rianpermana/blob/main/docs/usulan-masalah.md)
+2. [Rancangan](https://github.com/rianpermana-projects/tugas-akhir-alprog-c-rianpermana/blob/main/docs/rancangan.md)
+3. [Laporan](https://github.com/rianpermana-projects/tugas-akhir-alprog-c-rianpermana/blob/main/docs/laporan.md)
+4. [Pengujian](https://github.com/rianpermana-projects/tugas-akhir-alprog-c-rianpermana/blob/main/docs/pengujian.md)
+5. [Catatan Proses](https://github.com/rianpermana-projects/tugas-akhir-alprog-c-rianpermana/blob/main/docs/catatan-proses.md)
+6. [Penggunaan AI](https://github.com/rianpermana-projects/tugas-akhir-alprog-c-rianpermana/blob/main/docs/penggunaan-ai.md)
 
 ## Link Video Presentasi
 Video Presentasi dapat diakses melalui link [Instagram](url)
