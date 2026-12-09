@@ -16,65 +16,83 @@ struct DataLatihan
 struct DataLatihan dataLatihan[50];
 int jumlahData = 0;
 
-void evaluasi(char rentangNilai)
+void inputLatihan();
+void lihatDaftarLatihan();
+void perkembanganPerMateri();
+void urutkanLatihanTerKecil();
+void cariRentangNilai();
+void tampilkanNilaiRentang(char pilihanRentang);
+void evaluasi(char rentangNilai);
+
+int main()
 {
-    switch (rentangNilai)
+    int pilihanMenu;
+
+    printf("==============================\n");
+    printf("PROGRAM PENCATATAN DAN\nEVALUASI SKOR LATIHAN UJIAN\n");
+    printf("==============================\n\n");
+
+    do
     {
-    case 'A':
-        printf("Pertahankan hasil yang telah dicapai dan coba untuk mengerjakan latihan dengan tingkat kesulitan lebih tinggi.\n");
-        break;
+        printf("\n===== MENU UTAMA =====\n");
+        printf("1. Catat Latihan Baru\n"); /*input*/
+        printf("2. Lihat Semua Latihan\n");
+        printf("3. Perkembangan Latihan per Materi\n");
+        printf("4. Data latihan soal terurut dari skor terendah\n");
+        printf("5. Cari Nilai Berdasarkan Rentang\n");
+        printf("6. Keluar\n");
 
-    case 'B':
-        printf("Pertahankan pemahaman yang telah diperoleh dan terus berlatih agar mendapatkan hasil maksimal.\n");
-        break;
+        printf("\nPilih Menu: ");
 
-    case 'C':
-        printf("Pelajari konsep yang belum dipahami dan perbanyak latihan.\n");
-        break;
-
-    case 'D':
-        printf("Pelajari kembali materi dari dasar agar lebih menguasai materi tersebut.\n");
-    }
-}
-
-void tampilkanNilaiRentang(char pilihanRentang)
-{
-    if (jumlahData == 0)
-    {
-        printf("Latihan kosong. Segera input data latihan!\n\n");
-        getchar();
-        return;
-    }
-
-    printf("===== Data Latihan %c =====\n", pilihanRentang);
-
-    int j = 0;
-    for (int i = 0; i < jumlahData; i++)
-    {
-        if (dataLatihan[i].rentangNilai == pilihanRentang)
+        if (scanf("%d", &pilihanMenu) != 1)
         {
-            j++;
-            printf("Tanggal: %d-%d-%d\n", dataLatihan[i].tanggal, dataLatihan[i].bulan, dataLatihan[i].tahun);
-            printf("Nama Materi: %s\n", dataLatihan[i].namaMateri);
-            printf("Latihan Ke: %d\n", dataLatihan[i].latihanKe);
-            printf("Skor: %.2f%%\n\n", dataLatihan[i].skor);
+            int c;
+            while ((c = getchar()) != '\n')
+                ;
+            printf("===================\n\n");
+            printf("ERROR: Mohon ketikkan angka\n\n");
+            continue;
         }
-    }
-    if (j == 0)
-    {
-        printf("Data latihan dengan rentang nilai %c tidak ditemukan.\n", pilihanRentang);
-    }
-    else
-    {
-        printf("Ditemukan %d data dari %d data\n", j, jumlahData);
-    }
+        getchar();
 
-    printf("===================\n\n");
-    printf("Tekan Enter untuk kembali ke menu utama!\n");
-    getchar();
-    return;
+        printf("===================\n\n");
+
+        switch (pilihanMenu)
+        {
+        case 1:
+            inputLatihan();
+            break;
+
+        case 2:
+            lihatDaftarLatihan();
+            break;
+
+        case 3:
+            perkembanganPerMateri();
+            break;
+
+        case 4:
+            urutkanLatihanTerKecil();
+            break;
+
+        case 5:
+            cariRentangNilai();
+            break;
+
+        case 6:
+            printf("Terima Kasih Sudah Memakai Program Ini\n");
+            printf("==========Program Selesai==========\n");
+            break;
+
+        default:
+            printf("ERROR: Mohon ketik angka 1-6\n\n");
+            break;
+        }
+
+    } while (pilihanMenu != 6);
+
+    return 0;
 }
-
 
 void inputLatihan()
 {
@@ -208,11 +226,32 @@ void inputLatihan()
     printf("Evaluasi:\n");
     evaluasi(dataLatihan[jumlahData].rentangNilai);
     printf("===================\n\n");
-
+    
     jumlahData++;
-
+    
     printf("Tekan Enter untuk kembali ke menu utama!\n");
     getchar();
+}
+
+void evaluasi(char rentangNilai)
+{
+    switch (rentangNilai)
+    {
+    case 'A':
+        printf("Pertahankan hasil yang telah dicapai dan coba untuk mengerjakan latihan dengan tingkat kesulitan lebih tinggi.\n");
+        break;
+
+    case 'B':
+        printf("Pertahankan pemahaman yang telah diperoleh dan terus berlatih agar mendapatkan hasil maksimal.\n");
+        break;
+
+    case 'C':
+        printf("Pelajari konsep yang belum dipahami dan perbanyak latihan.\n");
+        break;
+
+    case 'D':
+        printf("Pelajari kembali materi dari dasar agar lebih menguasai materi tersebut.\n");
+    }
 }
 
 void lihatDaftarLatihan()
@@ -238,6 +277,96 @@ void lihatDaftarLatihan()
     printf("===================\n\n");
     printf("Tekan Enter untuk kembali ke menu utama!\n");
     getchar();
+}
+
+void perkembanganPerMateri()
+{
+
+    if (jumlahData == 0)
+    {
+        printf("Latihan kosong. Segera input data latihan!\n\n");
+        getchar();
+        return;
+    }
+
+    printf("===== Perkembangan Per Materi =====\n");
+    int j = 1;
+    for (int i = 0; i < jumlahData; i++)
+    {
+        if (dataLatihan[i].latihanKe == 1)
+        {
+            printf("%d. %s\n", j, dataLatihan[i].namaMateri);
+            j++;
+        }
+    }
+
+    char materiTerPilih[50];
+
+    do
+    {
+        printf("\nMasukkan Nama Materi: ");
+        fgets(materiTerPilih, sizeof(materiTerPilih), stdin);
+        materiTerPilih[strcspn(materiTerPilih, "\n")] = '\0';
+    } while (strlen(materiTerPilih) == 0);
+
+    int jumlahMateriTerpilih = 0;
+    float skorTotal = 0;
+    float skorRataRata;
+    int indeksTerakhir = -1, indeksDuaTerakhir = -1;
+
+    for (int i = 0; i < jumlahData; i++)
+    {
+        if (strcmp(materiTerPilih, dataLatihan[i].namaMateri) == 0)
+        {
+            printf("\nNomor: %d\n", (i + 1));
+            printf("Tanggal: %d-%d-%d\n", dataLatihan[i].tanggal, dataLatihan[i].bulan, dataLatihan[i].tahun);
+            printf("Latihan Ke: %d\n", dataLatihan[i].latihanKe);
+            printf("Skor: %.2f%%\n\n", dataLatihan[i].skor);
+            skorTotal += dataLatihan[i].skor;
+
+            if (indeksTerakhir == -1 || dataLatihan[i].latihanKe > dataLatihan[indeksTerakhir].latihanKe)
+            {
+                indeksDuaTerakhir = indeksTerakhir;
+                indeksTerakhir = i;
+            }
+
+            jumlahMateriTerpilih++;
+        }
+    }
+
+    if (jumlahMateriTerpilih == 0)
+    {
+        printf("ERROR: Tidak ada materi %s pada data\n\n", materiTerPilih);
+        printf("===================\n\n");
+        printf("Tekan Enter untuk kembali ke menu utama!\n");
+        getchar();
+        return;
+    }
+    else if (jumlahMateriTerpilih >= 2)
+    {
+        skorRataRata = skorTotal / jumlahMateriTerpilih;
+        printf("\nRANGKUMAN\n");
+        printf("Hasil latihan soal pada materi %s memiliki skor rata-rata %.2f%%\n", dataLatihan[indeksTerakhir].namaMateri, skorRataRata);
+        if (dataLatihan[indeksTerakhir].skor > dataLatihan[indeksDuaTerakhir].skor)
+        {
+            float selisih = dataLatihan[indeksTerakhir].skor - dataLatihan[indeksDuaTerakhir].skor;
+            printf("Skor Anda pada dua latihan terakhir mengalami peningkatan sebesar %.2f%%, yaitu dari %.2f%% menjadi %.2f%%.\n", selisih, dataLatihan[indeksDuaTerakhir].skor, dataLatihan[indeksTerakhir].skor);
+        }
+        else if (dataLatihan[indeksTerakhir].skor == dataLatihan[indeksDuaTerakhir].skor)
+        {
+            printf("Skor Anda pada dua latihan terakhir konsisten pada angka %.2f%%.\n", dataLatihan[indeksTerakhir].skor);
+        }
+        else
+        {
+            float selisih = dataLatihan[indeksDuaTerakhir].skor - dataLatihan[indeksTerakhir].skor;
+            printf("Skor Anda pada dua latihan terakhir mengalami penurunan sebesar %.2f%%, yaitu dari %.2f%% menjadi %.2f%%.\n", selisih, dataLatihan[indeksDuaTerakhir].skor, dataLatihan[indeksTerakhir].skor);
+        }
+    }
+
+    printf("\n===================\n\n");
+    printf("Tekan Enter untuk kembali ke menu utama!\n");
+    getchar();
+    return;
 }
 
 void urutkanLatihanTerKecil()
@@ -325,162 +454,33 @@ void cariRentangNilai()
     tampilkanNilaiRentang(pilihanRentang);
 }
 
-void perkembanganPerMateri()
+void tampilkanNilaiRentang(char pilihanRentang)
 {
+    printf("===== Data Latihan %c =====\n", pilihanRentang);
 
-    if (jumlahData == 0)
-    {
-        printf("Latihan kosong. Segera input data latihan!\n\n");
-        getchar();
-        return;
-    }
-
-    printf("===== Perkembangan Per Materi =====\n");
-    int j = 1;
+    int j = 0;
     for (int i = 0; i < jumlahData; i++)
     {
-        if (dataLatihan[i].latihanKe == 1)
+        if (dataLatihan[i].rentangNilai == pilihanRentang)
         {
-            printf("%d. %s\n", j, dataLatihan[i].namaMateri);
             j++;
-        }
-    }
-
-    char materiTerPilih[50];
-
-    do
-    {
-        printf("\nMasukkan Nama Materi: ");
-        fgets(materiTerPilih, sizeof(materiTerPilih), stdin);
-        materiTerPilih[strcspn(materiTerPilih, "\n")] = '\0';
-    } while (strlen(materiTerPilih) == 0);
-
-    int jumlahMateriTerpilih = 0;
-    float skorTotal = 0;
-    float skorRataRata;
-    int indeksTerakhir = -1, indeksDuaTerakhir = -1;
-
-    for (int i = 0; i < jumlahData; i++)
-    {
-        if (strcmp(materiTerPilih, dataLatihan[i].namaMateri) == 0)
-        {
-            printf("Nomor: %d\n", (i + 1));
             printf("Tanggal: %d-%d-%d\n", dataLatihan[i].tanggal, dataLatihan[i].bulan, dataLatihan[i].tahun);
+            printf("Nama Materi: %s\n", dataLatihan[i].namaMateri);
             printf("Latihan Ke: %d\n", dataLatihan[i].latihanKe);
             printf("Skor: %.2f%%\n\n", dataLatihan[i].skor);
-            skorTotal += dataLatihan[i].skor;
-
-            if (indeksTerakhir == -1 || dataLatihan[i].latihanKe > dataLatihan[indeksTerakhir].latihanKe)
-            {
-                indeksDuaTerakhir = indeksTerakhir;
-                indeksTerakhir = i;
-            }
-
-            jumlahMateriTerpilih++;
         }
     }
-
-    if (jumlahMateriTerpilih == 0)
+    if (j == 0)
     {
-        printf("ERROR: Tidak ada materi %s pada data\n\n", materiTerPilih);
-        printf("===================\n\n");
-        printf("Tekan Enter untuk kembali ke menu utama!\n");
-        getchar();
-        return;
+        printf("Data latihan dengan rentang nilai %c tidak ditemukan.\n", pilihanRentang);
     }
-    else if (jumlahMateriTerpilih >= 2)
+    else
     {
-        skorRataRata = skorTotal / jumlahMateriTerpilih;
-        printf("\nRANGKUMAN\n");
-        printf("Hasil latihan soal pada materi %s memiliki skor rata-rata %.2f%%\n", dataLatihan[indeksTerakhir].namaMateri, skorRataRata);
-        if (dataLatihan[indeksTerakhir].skor > dataLatihan[indeksDuaTerakhir].skor)
-        {
-            float selisih = dataLatihan[indeksTerakhir].skor - dataLatihan[indeksDuaTerakhir].skor;
-            printf("Skor Anda pada dua latihan terakhir mengalami peningkatan sebesar %.2f%%, yaitu dari %.2f%% menjadi %.2f%%.\n", selisih, dataLatihan[indeksDuaTerakhir].skor, dataLatihan[indeksTerakhir].skor);
-        }
-        else if (dataLatihan[indeksTerakhir].skor == dataLatihan[indeksDuaTerakhir].skor)
-        {
-            printf("Skor Anda pada dua latihan terakhir konsisten pada angka %.2f%%.\n", dataLatihan[indeksTerakhir].skor);
-        }
-        else
-        {
-            float selisih = dataLatihan[indeksDuaTerakhir].skor - dataLatihan[indeksTerakhir].skor;
-            printf("Skor Anda pada dua latihan terakhir mengalami penurunan sebesar %.2f%%, yaitu dari %.2f%% menjadi %.2f%%.\n", selisih, dataLatihan[indeksDuaTerakhir].skor, dataLatihan[indeksTerakhir].skor);
-        }
+        printf("Ditemukan %d data dari %d data\n", j, jumlahData);
     }
 
-    printf("\n===================\n\n");
+    printf("===================\n\n");
     printf("Tekan Enter untuk kembali ke menu utama!\n");
     getchar();
     return;
-}
-
-int main()
-{
-    int pilihanMenu;
-
-    printf("==============================\n");
-    printf("PROGRAM PENCATATAN DAN\nEVALUASI SKOR LATIHAN UJIAN\n");
-    printf("==============================\n\n");
-
-    do
-    {
-        printf("\n===== MENU UTAMA =====\n");
-        printf("1. Catat Latihan Baru\n"); /*input*/
-        printf("2. Lihat Semua Latihan\n");
-        printf("3. Perkembangan Latihan per Materi\n");
-        printf("4. Data latihan soal terurut dari skor terendah\n");
-        printf("5. Cari Nilai Berdasarkan Rentang\n");
-        printf("6. Keluar\n");
-
-        printf("\nPilih Menu: ");
-
-        if (scanf("%d", &pilihanMenu) != 1)
-        {
-            int c;
-            while ((c = getchar()) != '\n')
-                ;
-            printf("===================\n\n");
-            printf("ERROR: Mohon ketikkan angka\n\n");
-            continue;
-        }
-        getchar();
-
-        printf("===================\n\n");
-
-        switch (pilihanMenu)
-        {
-        case 1:
-            inputLatihan();
-            break;
-
-        case 2:
-            lihatDaftarLatihan();
-            break;
-
-        case 3:
-            perkembanganPerMateri();
-            break;
-
-        case 4:
-            urutkanLatihanTerKecil();
-            break;
-
-        case 5:
-            cariRentangNilai();
-            break;
-
-        case 6:
-            printf("Terima Kasih Sudah Memakai Program Ini\n");
-            printf("==========Program Selesai==========\n");
-            break;
-
-        default:
-            printf("ERROR: Mohon ketik angka 1-6\n\n");
-            break;
-        }
-
-    } while (pilihanMenu != 6);
-
-    return 0;
 }

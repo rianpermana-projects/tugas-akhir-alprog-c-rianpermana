@@ -4,9 +4,9 @@
 ### 1. Latar Belakang Masalah
 Mahasiswa sering mengerjakan latihan soal untuk membantunya dalam persiapan menghadapi ujian. Latihan soal tersebut mereka dapatkan dari berbagai macam sumber, mulai dari modul yang disediakan dosen, kumpulan soal terdahulu, hingga platform latihan soal. Setelah mengerjakan suatu latihan soal, mahasiswa memperoleh hasil berupa jumlah soal benar dan salah atau skor mereka yang menunjukkan hasil pengerjaan mereka. 
 
-Namun, hasil dari latihan soal mereka tersebut seringkali tidak terdokumentasi, sehingga mahasiswa tidak mengetahui secara pasti perkembangan hasil belajarnya. Selain itu, mahasiswa tidak dapat mengevaluasi dan menentukan langkah solutif apa yang harus mereka lakukan selanjutnya.
+Namun, hasil dari latihan soal mereka tersebut sering kali tidak terdokumentasi, sehingga mahasiswa tidak mengetahui secara pasti perkembangan hasil belajarnya. Selain itu, mahasiswa tidak dapat mengevaluasi dan menentukan langkah solutif apa yang harus mereka lakukan selanjutnya.
 
-Berdasarkan survei yang dilakukan terhadap 24 mahasiswa melalui Google Form, ditemukan bahwa 58.3% mahasiswa jarang atau bahkan tidak pernah mencatat dan membandingkan hasil latihan soal mereka. Selain itu, 15 mahasiswa tidak memiliki catatan hasil latihan yang terstruktur. Sedangkan 16 mahasiswa bingung menentukan materi tang perlu dipelajari.
+Berdasarkan survei yang dilakukan terhadap 24 mahasiswa melalui Google Form, ditemukan bahwa 58.3% mahasiswa jarang atau bahkan tidak pernah mencatat dan membandingkan hasil latihan soal mereka. Selain itu, 15 mahasiswa tidak memiliki catatan hasil latihan yang terstruktur. Sedangkan 16 mahasiswa bingung menentukan materi yang perlu dipelajari.
 
 Hasil dari survei tersebut menunjukkan bahwa diperlukannya program untuk mencatat dan mengevaluasi hasil dari latihan soal yang telah dikerjakan.
 ### 2. Solusi dan Manfaat
